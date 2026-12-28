@@ -13,7 +13,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         sendResponse({ success: true });
     } else if (message.action === 'FETCH_WIKI') {
         const query = encodeURIComponent(message.query || "");
-        fetch(`https://ko.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&exintro=true&explaintext=true&titles=${query}&origin=*`)
+        fetch(`https://ko.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&exintro=true&explaintext=true&redirects=1&titles=${query}&origin=*`)
             .then(res => res.json())
             .then(data => {
                 const pages = data?.query?.pages;
